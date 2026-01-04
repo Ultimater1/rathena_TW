@@ -12,17 +12,23 @@ find_path( MYSQL_INCLUDE_DIRS "mysql.h"
 		"/usr/local/include/mysql"
 		"/usr/mysql/include/mysql"
 		"/opt/homebrew/include/mysql" # for Apple Silicon (M1, M2)
+		"/opt/homebrew/include/mariadb" # MariaDB Connector/C on Apple Silicon
+		"/usr/local/include/mariadb" # MariaDB Connector/C on Intel Macs
+		"/usr/local/Cellar/mariadb-connector-c/*/include/mariadb" # Homebrew MariaDB Connector/C
 		"/usr/local/include/mysql" # for Intel-based Macs
 		"$ENV{PROGRAMFILES}/MySQL/*/include"
 		"$ENV{SYSTEMDRIVE}/MySQL/*/include" )
 
 find_library( MYSQL_LIBRARIES
-	NAMES "libmysql" "mysqlclient" "mysqlclient_r"
+	NAMES "libmysql" "mysqlclient" "mysqlclient_r" "mariadb" "libmariadb"
 	PATHS
 		"/usr/lib/mysql"
 		"/usr/local/lib/mysql"
 		"/usr/mysql/lib/mysql"
 		"/opt/homebrew/opt/mysql/lib" # for Apple Silicon (M1, M2)
+		"/opt/homebrew/lib/mariadb" # MariaDB Connector/C on Apple Silicon
+		"/usr/local/lib/mariadb" # MariaDB Connector/C on Intel Macs
+		"/usr/local/Cellar/mariadb-connector-c/*/lib/mariadb" # Homebrew MariaDB Connector/C
 		"/usr/local/opt/mysql/lib" # for Intel-based Macs
 		"$ENV{PROGRAMFILES}/MySQL/*/lib"
 		"$ENV{SYSTEMDRIVE}/MySQL/*/lib" )

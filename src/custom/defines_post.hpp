@@ -9,6 +9,11 @@
  * For detailed guidance on these check http://rathena.org/wiki/SRC/config/
  **/
 
+// Disable packet obfuscation for roBrowser compatibility
+#ifdef PACKET_OBFUSCATION
+#undef PACKET_OBFUSCATION
+#endif
+
 
 
 #endif /* CONFIG_CUSTOM_DEFINES_POST_HPP */
