@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mariadb:10.11
+    container_name: rathena-db
+    environment:
+      MYSQL_ROOT_PASSWORD: ragnarok
+      MYSQL_DATABASE: ragnarok
+      MYSQL_USER: ragnarok
+      MYSQL_PASSWORD: ragnarok
+    ports:
+      - "3306:3306"
+    volumes:
+      - rathena-mysql-data:/var/lib/mysql
+      - ./sql-files:/docker-entrypoint-initdb.d:ro
+      - ./ssl:/etc/mysql/ssl:ro
+    command: >
+      --character-set-server=utf8mb4
+      --collation-server=utf8mb4_unicode_ci
+      --ssl-ca=/etc/mysql/ssl/ca-cert.pem
+      --ssl-cert=/etc/mysql/ssl/server-cert.pem
+      --ssl-key=/etc/mysql/ssl/server-key.pem
+
+volumes:
+  rathena-mysql-data:
